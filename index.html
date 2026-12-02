@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سيّاح مصر — اكتشف مصر على قد ميزانيتك</title>
+  <meta name="description" content="دليل تفاعلي لكل محافظات مصر ٢٧: ١١٤ مكان سياحي بصور حقيقية وأسعار، مساعد ذكاء اصطناعي يقترح خطط رحلات على حسب المبلغ معاك، وحجز تذاكر.">
+  <meta name="theme-color" content="#14304a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐪</text></svg>">
+
+  <!-- Tailwind CSS (نسخة التطوير Play CDN — للنشر راجع README) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#14304a', navy2: '#1d4368', teal: '#0e7c7b',
+            gold: '#d9a441', gold2: '#c28f2c', sand: '#f6f1e7',
+            ink: '#22303f', muted: '#67788a',
+          },
+          fontFamily: { cairo: ['Cairo', 'Segoe UI', 'Tahoma', 'sans-serif'] },
+          boxShadow: {
+            glow: '0 10px 30px rgba(217,164,65,.35)',
+            card: '0 6px 24px rgba(20,48,74,.08)',
+            cardlg: '0 14px 40px rgba(20,48,74,.16)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- مكونات التصميم (تُترجم بواسطة Tailwind CDN) -->
+  <style type="text/tailwindcss">
+    .nav-pill { @apply px-3.5 py-1.5 rounded-full font-bold text-white/80 hover:bg-white/10 hover:text-white transition; }
+    .nav-pill.active { @apply bg-white/15 text-white; }
+    .btn-gold { @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-[#3a2a05] bg-gradient-to-l from-gold to-gold2 shadow-glow transition hover:-translate-y-0.5 active:scale-95; }
+    .btn-navy { @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-white bg-navy transition hover:-translate-y-0.5 active:scale-95; }
+    .btn-ghost { @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-bold border-2 border-[#e6dcc4] bg-white text-navy transition hover:border-teal hover:text-teal; }
+    .btn-sm { @apply px-3 py-1.5 text-sm rounded-lg; }
+    .card { @apply bg-white rounded-2xl border border-[#eee3cd] shadow-card overflow-hidden; }
+    .chip { @apply inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full text-white shadow; }
+    .info-box { @apply bg-[#faf5ea] border border-[#eee3cd] rounded-2xl px-4 py-3; }
+    .field-input { @apply w-full px-3.5 py-2.5 rounded-xl border-[1.5px] border-[#e6dcc4] bg-white outline-none focus:border-teal transition text-ink; }
+    .field-label { @apply block text-sm font-bold text-navy mb-1.5; }
+    .region-title { @apply flex items-center gap-3 font-black text-navy text-lg mt-10 mb-4; }
+    .region-title::after { content: ''; @apply flex-1 h-0.5 bg-[#e6dcc4] rounded-full; }
+    .grad-text { @apply bg-gradient-to-l from-gold to-[#f3d488] bg-clip-text text-transparent; }
+    .glass-dark { @apply bg-navy/85 backdrop-blur-xl; }
+    .msg-ai { @apply bg-white border border-[#eee3cd] rounded-2xl rounded-ss-md px-4 py-3 shadow-card text-sm leading-relaxed whitespace-pre-wrap; }
+    .msg-user { @apply bg-navy text-white rounded-2xl rounded-se-md px-4 py-3 shadow-card text-sm leading-relaxed whitespace-pre-wrap; }
+    .suggest-chip { @apply text-xs font-bold bg-white border border-[#e6dcc4] rounded-full px-3 py-1.5 text-navy hover:border-gold hover:text-gold2 transition cursor-pointer; }
+    .breadcrumb { @apply text-sm text-muted mb-5 flex gap-2 flex-wrap items-center; }
+  </style>
+
+  <!-- تنسيقات احتياطية وتفاصيل خاصة -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-cairo bg-sand text-ink">
+
+  <header class="sticky top-0 z-50 glass-dark border-b border-white/10 text-white shadow-cardlg">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center gap-4 flex-wrap">
+      <a href="#/" class="flex items-center gap-2 font-black text-xl shrink-0">
+        <span class="text-2xl">🐪</span><span>سيّاح <span class="grad-text">مصر</span></span>
+      </a>
+      <nav class="flex gap-1 items-center text-sm">
+        <a href="#/" data-route="" class="nav-pill">🏠 الرئيسية</a>
+        <a href="#/budget" data-route="budget" class="nav-pill">💰 ميزانيتي</a>
+        <a href="#/ai" data-route="ai" class="nav-pill">🤖 المساعد الذكي</a>
+        <a href="#/bookings" data-route="bookings" class="nav-pill">🎟️ حجوزاتي
+          <span id="bookings-count" class="bg-gold text-navy text-xs font-black rounded-full px-1.5 inline-block text-center" style="display:none">0</span>
+        </a>
+      </nav>
+      <div class="ms-auto relative">
+        <input id="global-search" type="search" placeholder="دور على مكان… (أهرامات، بحر، معبد)"
+               class="bg-white/10 border border-white/25 rounded-full ps-4 pe-10 py-2 text-sm w-64 max-w-full outline-none placeholder:text-white/60 focus:bg-white/15 transition">
+        <span class="absolute end-3 top-1/2 -translate-y-1/2 text-sm opacity-80 pointer-events-none">🔍</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="view"></div>
+
+  <footer class="bg-navy text-white/70 text-center py-7 px-5 mt-12 text-sm">
+    <p><strong class="text-gold">سيّاح مصر</strong> 🐪 — دليل تفاعلي لكل محافظات مصر: ٢٧ محافظة و١١٤ مكان بالصور الحقيقية والأسعار، مع مساعد ذكي يقترح خطط على حسب ميزانيتك.</p>
+    <p class="mt-1.5">🧪 نسخة تجريبية — الأسعار تقريبية وقابلة للتغيير، والحجز بدون دفع حقيقي. الصور من ويكيبيديا.</p>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

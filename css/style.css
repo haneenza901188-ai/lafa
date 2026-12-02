@@ -1,0 +1,69 @@
+/* ============================================================
+   سيّاح مصر — تنسيقات مخصصة (تكملة لـ Tailwind)
+   ============================================================ */
+
+/* احتياطي لو Tailwind CDN مش متاح */
+body {
+  margin: 0;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: #f6f1e7;
+  color: #22303f;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select { font-family: inherit; }
+
+/* ---------- التوست ---------- */
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: #14304a; color: #fff; padding: 12px 26px; border-radius: 999px;
+  box-shadow: 0 12px 40px rgba(20, 48, 74, .35); z-index: 200;
+  font-weight: 700; font-size: .92rem; text-align: center; max-width: 92vw;
+  opacity: 0; pointer-events: none; transition: opacity .3s, bottom .3s;
+}
+#toast.show { opacity: 1; bottom: 34px; }
+
+/* ---------- خلفية الهيرو ---------- */
+.hero-glow {
+  background:
+    radial-gradient(1100px 420px at 85% -60px, rgba(217, 164, 65, .40), transparent 60%),
+    radial-gradient(900px 520px at 8% 130%, rgba(14, 124, 123, .50), transparent 60%),
+    linear-gradient(135deg, #14304a 0%, #1d4368 55%, #14555e 100%);
+}
+
+/* ---------- شرائح الإحصائيات ---------- */
+.stat-chip {
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px; padding: 6px 18px;
+  font-weight: 800; font-size: .9rem; backdrop-filter: blur(6px);
+}
+.stat-chip b { color: #d9a441; }
+
+/* ---------- خلفية الصور (fallback بالإيموجي) ---------- */
+.img-fallback {
+  background: linear-gradient(135deg, #1d4368, #0e7c7b);
+}
+
+/* ---------- أنيميشن ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .45s ease both; }
+@keyframes pop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-pop { animation: pop .25s ease; }
+
+/* ---------- مؤشر الكتابة ---------- */
+.typing { display: inline-flex; gap: 4px; align-items: center; }
+.typing span { width: 7px; height: 7px; border-radius: 50%; background: #0e7c7b; animation: blink 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; }
+.typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 60%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* ---------- سكرول بار ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #efe7d5; }
+::-webkit-scrollbar-thumb { background: #d9c49a; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #c28f2c; }
+::selection { background: rgba(217, 164, 65, .35); }
+
+/* ---------- شريط الشات ---------- */
+#chat-scroll { scrollbar-width: thin; }
