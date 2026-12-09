@@ -1,5 +1,5 @@
 // ============================================================
-//  سيّاح مصر — منطق التطبيق (نسخة Tailwind + صور + AI)
+//  لفه — منطق التطبيق (نسخة Tailwind + صور + AI)
 // ============================================================
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -101,7 +101,7 @@ const AI_CTX = JSON.stringify(allPlaces().map((p) => ({
   n: p.n, g: p.gov.n, c: p.c, p: p.p, d: p.d.slice(0, 70),
 })));
 
-const AI_SYSTEM = `انت "سيّاح مصر"، مساعد سياحي ذكي لموقع سياحي مصري.
+const AI_SYSTEM = `انت "لفه"، مساعد سياحي ذكي لموقع سياحي مصري.
 اتكلم باللهجة المصرية العامية، بأسلوب ودود ومختصر ومنظم، واستخدم إيموجي خفيف.
 دي بيانات كل الأماكن المتاحة (JSON: n=الاسم، g=المحافظة، c=التصنيف، p=سعر التذكرة للفرد بالجنيه و0 يعني مجاني، d=وصف مختصر):
 ${AI_CTX}
@@ -162,7 +162,7 @@ function localAssistant(q) {
   const t = q.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
 
   if (/^(مرحبا|اهلا|أهلا|هلا|سلام|السلام|هاي|ازي|ازي|صباح|مساء)/.test(t)) {
-    return 'أهلين بيك في سيّاح مصر 🐪\n\nقولي كام معاك من الفلوس، وعايز تروح فين، وكم يوم فاضي — وأنا أرشحلك خطة كاملة.\n\nأمثلة:\n• "معايا 1000 جنيه ويوم في القاهرة"\n• "عايز أروح البحر الأحمر بـ 3000 مع أسرتي"\n• "أرخص رحلة ممكنة"\n\n⚙️ ولو عايز ردود ذكاء اصطناعي حقيقية، ضيف مفتاح Gemini مجاني من إعدادات الـ AI.';
+    return 'أهلين بيك في لفه 🐪\n\nقولي كام معاك من الفلوس، وعايز تروح فين، وكم يوم فاضي — وأنا أرشحلك خطة كاملة.\n\nأمثلة:\n• "معايا 1000 جنيه ويوم في القاهرة"\n• "عايز أروح البحر الأحمر بـ 3000 مع أسرتي"\n• "أرخص رحلة ممكنة"\n\n⚙️ ولو عايز ردود ذكاء اصطناعي حقيقية، ضيف مفتاح Gemini مجاني من إعدادات الـ AI.';
   }
 
   let govId = '';
@@ -327,7 +327,7 @@ function renderHome() {
       <div class="max-w-6xl mx-auto px-4 pt-14 pb-32 text-center">
         <div class="text-3xl tracking-[10px] mb-4 opacity-90">🐪 🏜️ 🌴</div>
         <h1 class="text-3xl md:text-5xl font-black leading-snug">مصر كلها في مكان واحد…<br><span class="grad-text">وأي مبلغ كفاية تبدأ بيه!</span></h1>
-        <p class="max-w-2xl mx-auto mt-4 text-white/80 md:text-lg">٢٧ محافظة و${totalPlaces} مكان سياحي بصور حقيقية وأسعار. اكتب المبلغ اللي معاك وسيّاح مصر يرسموا لك خطة الرحلة — بمساعد ذكاء اصطناعي 🤖</p>
+        <p class="max-w-2xl mx-auto mt-4 text-white/80 md:text-lg">٢٧ محافظة و${totalPlaces} مكان سياحي بصور حقيقية وأسعار. اكتب المبلغ اللي معاك ولفه يرسموا لك خطة الرحلة — بمساعد ذكاء اصطناعي 🤖</p>
         <div class="flex justify-center gap-2.5 flex-wrap mt-7">
           <span class="stat-chip">🗺️ <b>٢٧</b> محافظة</span>
           <span class="stat-chip">🏛️ <b>${totalPlaces}</b> مكان</span>
@@ -673,7 +673,7 @@ function drawChat() {
   const empty = chatState.msgs.length === 0;
 
   box.innerHTML = empty ? `
-    <div class="msg-ai max-w-[85%] ms-auto">أهلين بيك في سيّاح مصر 🐪\n\nأنا مساعدك الذكي — اسألني عن أي مكان في مصر، أو قولي ميزانيتك وأنا أرتبلك خطة رحلة كاملة.\n\nمثال: "معايا 2000 جنيه ويومين في الساحل" 🏖️</div>
+    <div class="msg-ai max-w-[85%] ms-auto">أهلين بيك في لفه 🐪\n\nأنا مساعدك الذكي — اسألني عن أي مكان في مصر، أو قولي ميزانيتك وأنا أرتبلك خطة رحلة كاملة.\n\nمثال: "معايا 2000 جنيه ويومين في الساحل" 🏖️</div>
   ` : chatState.msgs.map((m) => m.role === 'user'
     ? `<div class="flex"><div class="msg-user max-w-[85%] ms-auto">${esc(m.text)}</div></div>`
     : `<div class="flex"><div class="msg-ai max-w-[92%]">${esc(m.text)}</div></div>`
